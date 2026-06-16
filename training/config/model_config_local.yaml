@@ -1,0 +1,25 @@
+# S1: AOrchestra 指向本地 vLLM server 的模型配置。
+# 用法: cp 此文件到 config/model_config.yaml (或直接 --config 指向),
+# 然后先 bash training/serve_qwen3_4b.sh 起 server。
+# 训练期父子共享单一模型 theta -> 别名统一为 "policy"。
+models:
+  "policy":
+    api_type: "openai"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "EMPTY"
+    temperature: 0.7
+    top_p: 0.9
+  "Qwen3-4B":
+    api_type: "openai"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "EMPTY"
+    temperature: 0.7
+    top_p: 0.9
+  # gemini-3-flash-preview 在 AOrchestra 里被 delegate.py 硬编码用于 trace 摘要;
+  # 训练/本地跑时也指到本地模型,避免外呼 API。
+  "gemini-3-flash-preview":
+    api_type: "openai"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "EMPTY"
+    temperature: 0.7
+    top_p: 0.9
